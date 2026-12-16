@@ -1,0 +1,5 @@
+#NOTE: This is a Maven Resolver internal implementation file, its format can be changed without prior notice.
+#Fri Dec 12 14:41:05 CST 2025
+@default-maven-public-https\://registry.icap.io/repository/maven-public/.lastUpdated=1765572065587
+https\://registry.icap.io/repository/maven-public/.error=Could not transfer artifact org.mockito\:mockito-bom\:pom\:4.11.0 from/to maven-public (https\://registry.icap.io/repository/maven-public/)\: Connect to registry.icap.io\:443 [registry.icap.io/76.223.54.146, registry.icap.io/13.248.169.48] failed\: Connect timed out
+https\://repo.maven.apache.org/maven2/.lastUpdated=1765572065733

@@ -1,0 +1,9 @@
+#NOTE: This is a Maven Resolver internal implementation file, its format can be changed without prior notice.
+#Fri Dec 12 15:13:00 CST 2025
+@default-maven-public-https\://registry.icap.io/repository/maven-public/.lastUpdated=1765573974628
+@default-spring-release-https\://repo.spring.io/release/.lastUpdated=1765573977664
+https\://registry.icap.io/repository/maven-public/.error=Could not transfer artifact io.zipkin.reporter2\:zipkin-reporter-bom\:pom\:2.16.3 from/to maven-public (https\://registry.icap.io/repository/maven-public/)\: Connect to registry.icap.io\:443 [registry.icap.io/76.223.54.146, registry.icap.io/13.248.169.48] failed\: Connect timed out
+https\://repo.maven.apache.org/maven2/.lastUpdated=1765573980128
+https\://repo.spring.io/release/.error=Could not transfer artifact io.zipkin.reporter2\:zipkin-reporter-bom\:pom\:2.16.3 from/to spring-release (https\://repo.spring.io/release)\: status code\: 401, reason phrase\:  (401)
+https\://repo.spring.io/snapshot/.error=
+https\://repo.spring.io/snapshot/.lastUpdated=1765573977798

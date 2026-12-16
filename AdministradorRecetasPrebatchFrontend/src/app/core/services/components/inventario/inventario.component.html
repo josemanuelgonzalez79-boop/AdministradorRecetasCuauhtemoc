@@ -1,0 +1,124 @@
+<p-dialog
+  header="Inventario"
+  [(visible)]="visible"
+  (onHide)="onHideDialog()"
+  [modal]="true"
+  [dismissableMask]="true"
+  [draggable]="false"
+  [resizable]="false"
+  [closeOnEscape]="true"
+  appendTo="body"
+  styleClass="inv-dialog"
+  [style]="{ width: '98vw', maxWidth: '1750px', height: '92vh' }"
+  [contentStyle]="{ overflow: 'visible' }"
+  [breakpoints]="{ '1600px': '98vw', '1100px': '99vw', '700px': '99vw' }"
+>
+  <div class="inv-wrap">
+    <div class="filters">
+      <div class="filters-grid">
+        <div class="field">
+          <label>Id</label>
+          <input pInputText type="text" [formControl]="form.controls.presentationId" placeholder="Ej: 1807133" />
+        </div>
+
+        <div class="field">
+          <label>Receta</label>
+          <input pInputText type="text" [formControl]="form.controls.recipeReference" placeholder="Ej: Valle Frut..." />
+        </div>
+
+        <div class="field">
+          <label>Entrada/Salida</label>
+          <p-dropdown
+            [options]="entradaSalidaOptions"
+            optionLabel="label"
+            optionValue="value"
+            [showClear]="true"
+            [editable]="false"
+            [formControl]="form.controls.comments"
+            placeholder="Selecciona..."
+          ></p-dropdown>
+        </div>
+
+        <div class="field">
+          <label>Caducidad (desde)</label>
+          <p-calendar [formControl]="form.controls.expFrom" dateFormat="yy-mm-dd" [showIcon]="true"></p-calendar>
+        </div>
+
+        <div class="field">
+          <label>Caducidad (hasta)</label>
+          <p-calendar [formControl]="form.controls.expTo" dateFormat="yy-mm-dd" [showIcon]="true"></p-calendar>
+        </div>
+
+        <div class="actions">
+          <button pButton type="button" label="Consultar" (click)="consultar()"></button>
+          <button pButton type="button" label="Limpiar" class="p-button-outlined" (click)="clearFilters()"></button>
+          <button
+            pButton
+            type="button"
+            label="Generar reporte"
+            icon="pi pi-file-excel"
+            class="p-button-success"
+            (click)="generarReporte()"
+            [disabled]="loading || exporting"
+          ></button>
+        </div>
+      </div>
+
+      <div class="summary">
+        Mostrando <b>{{ filteredRows.length }}</b> de <b>{{ totalRecords }}</b>
+      </div>
+    </div>
+
+    <p-table
+      [value]="filteredRows"
+      [lazy]="true"
+      [lazyLoadOnInit]="false"
+      (onLazyLoad)="loadLazy($event)"
+      [paginator]="true"
+      [rows]="15"
+      [totalRecords]="totalRecords"
+      [loading]="loading"
+      [rowsPerPageOptions]="[15, 30, 50, 100]"
+      sortMode="single"
+      [resizableColumns]="true"
+      [scrollable]="true"
+      scrollHeight="55vh"
+      styleClass="p-datatable-sm"
+    >
+
+      <ng-template pTemplate="header">
+        <tr>
+          <th pSortableColumn="update_time">Fecha Registro <p-sortIcon field="update_time"></p-sortIcon></th>
+          <th pSortableColumn="presentation_id">Presentacion Id <p-sortIcon field="presentation_id"></p-sortIcon></th>
+          <th>Nombre Presentacion</th>
+          <th pSortableColumn="recipe_reference">Receta <p-sortIcon field="recipe_reference"></p-sortIcon></th>
+          <th pSortableColumn="presentation_batch">Lote <p-sortIcon field="presentation_batch"></p-sortIcon></th>
+          <th pSortableColumn="presentation_serial">Serial <p-sortIcon field="presentation_serial"></p-sortIcon></th>
+          <th pSortableColumn="presentation_expiration">Expiracion <p-sortIcon field="presentation_expiration"></p-sortIcon></th>
+          <th pSortableColumn="units">units <p-sortIcon field="units"></p-sortIcon></th>
+          <th>Entrada/Salida</th>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="body" let-r>
+        <tr>
+          <td class="mono">{{ r.update_time }}</td>
+          <td class="mono">{{ r.presentation_id }}</td>
+          <td>{{ r.presentation_name || '-' }}</td>
+          <td>{{ r.recipe_reference || '-' }}</td>
+          <td class="mono">{{ r.presentation_batch }}</td>
+          <td class="mono">{{ r.presentation_serial }}</td>
+          <td class="mono">{{ formatExpiration(r.presentation_expiration) }}</td>
+          <td class="mono">{{ r.units ?? '-' }}</td>
+          <td>{{ r.comments }}</td>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="9">Sin resultados con los filtros actuales.</td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+</p-dialog>

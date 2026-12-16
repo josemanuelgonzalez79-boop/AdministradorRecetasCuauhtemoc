@@ -1,0 +1,6 @@
+#NOTE: This is a Maven Resolver internal implementation file, its format can be changed without prior notice.
+#Fri Dec 12 15:48:56 CST 2025
+@default-central-https\://repo.maven.apache.org/maven2/.lastUpdated=1765576136243
+@default-maven-public-https\://registry.icap.io/repository/maven-public/.lastUpdated=1765576135819
+https\://registry.icap.io/repository/maven-public/.error=Could not transfer artifact com.github.virtuald\:curvesapi\:pom\:1.08 from/to maven-public (https\://registry.icap.io/repository/maven-public/)\: Host desconocido (registry.icap.io)
+https\://repo.maven.apache.org/maven2/.error=Could not transfer artifact com.github.virtuald\:curvesapi\:pom\:1.08 from/to central (https\://repo.maven.apache.org/maven2)\: Network is unreachable\: getsockopt
